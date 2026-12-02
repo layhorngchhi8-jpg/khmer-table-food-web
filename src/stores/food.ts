@@ -13,7 +13,7 @@ export const useFoodStore = defineStore('food', () => {
   const loading = ref(false)
   const error = ref('')
   const ready = ref(false)
-  const favoriteIds = ref<string[]>(JSON.parse(localStorage.getItem('food-web-favorites') ?? '[]') as string[])
+  const favoriteIds = ref<string[]>([])
 
   const filteredRecipes = computed(() => recipes.value.filter((recipe) => {
     const text = query.value.trim().toLocaleLowerCase()
@@ -25,20 +25,23 @@ export const useFoodStore = defineStore('food', () => {
   async function load() {
     if (loading.value || ready.value) return
     loading.value = true; error.value = ''
-    try { [recipes.value, categories.value] = await Promise.all([api.getRecipes(), api.getCategories()]); ready.value = true }
+    try { [recipes.value, categories.value, favoriteIds.value] = await Promise.all([api.getRecipes(), api.getCategories(), api.getFavorites()]); ready.value = true }
     catch { error.value = 'We could not load the recipes. Please try again.' }
     finally { loading.value = false }
   }
   async function loadReviews(recipeId: string) { reviews.value = await api.getReviews(recipeId) }
-  async function addReview(review: Omit<Review, 'id'>) { reviews.value.unshift(await api.addReview(review)) }
+  async function addReview(review: Pick<Review, 'recipeId' | 'userId' | 'rating' | 'comment'>) { reviews.value.unshift(await api.addReview(review)) }
   async function deleteReview(id: string, userId: string) {
     const deleted = await api.deleteReview(id, userId)
     if (deleted) reviews.value = reviews.value.filter((review) => review.id !== id)
     return deleted
   }
-  function toggleFavorite(id: string) {
-    favoriteIds.value = favoriteIds.value.includes(id) ? favoriteIds.value.filter((item) => item !== id) : [...favoriteIds.value, id]
-    localStorage.setItem('food-web-favorites', JSON.stringify(favoriteIds.value))
+  async function toggleFavorite(id: string) {
+    const previous = favoriteIds.value
+    const next = previous.includes(id) ? previous.filter((item) => item !== id) : [...previous, id]
+    favoriteIds.value = next
+    try { favoriteIds.value = await api.setFavorites(next) }
+    catch { favoriteIds.value = previous; error.value = 'We could not update your saved recipes.' }
   }
   return { language, recipes, categories, reviews, query, categoryId, loading, error, ready, favoriteIds, filteredRecipes, load, loadReviews, addReview, deleteReview, toggleFavorite }
 })

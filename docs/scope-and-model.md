@@ -43,3 +43,9 @@ The service functions are the mock API boundary; Vue components and the Pinia st
 ## State placement
 
 Pinia holds data shared across routes or components: recipes/categories/reviews, language, search/category filters, loading/error state, and favourite IDs. This keeps the header, list, and detail views in sync and makes saved recipes available on another route. Component-local state holds the review form's draft text, selected rating, validation message, and submit confirmation because those are transient and only matter while that form is open. Route `id` belongs to the URL, not the store; derived filtered and saved lists are computed.
+
+## M2 backend
+
+The M2 API moves the M1 service boundary from an in-memory mock to PostgreSQL through Prisma. Category-to-recipe, recipe-to-review, and user-to-review are one-to-many relationships; User and Recipe are many-to-many through Favorite. The database design is documented in [`erd.md`](erd.md) and implemented in `backend/prisma/schema.prisma`.
+
+The API keeps the M1 recipe, category, review, and favorites routes. The `user-demo` identity is retained only to support the local demo until authentication is added in a later milestone. It is not a security boundary.

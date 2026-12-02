@@ -13,7 +13,7 @@ async function submit() {
   if (text.length < 8) { error.value = food.language === 'en' ? 'Please write at least 8 characters.' : 'សូមសរសេរយ៉ាងហោចណាស់ ៨ តួអក្សរ។'; return }
   if (text.length > 300) { error.value = food.language === 'en' ? 'Keep your review under 300 characters.' : 'សូមកុំឱ្យលើស ៣០០ តួអក្សរ។'; return }
   error.value = ''
-  await food.addReview({ recipeId: props.recipeId, userId: 'user-demo', userName: 'Lina (you)', rating: rating.value, comment: text })
+  await food.addReview({ recipeId: props.recipeId, userId: 'user-demo', rating: rating.value, comment: text })
   comment.value = ''; submitted.value = true
 }
 </script>

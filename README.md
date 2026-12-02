@@ -1,17 +1,39 @@
-# Khmer Table · Food Web
+# Khmer Table Food Web
 
-A Vue 3 + TypeScript frontend prototype for sharing Cambodian recipes. It uses Vite, strict TypeScript, ESLint, Vue Router, Pinia, and a local JSON mock API.
+Khmer Table is a Vue 3 + TypeScript recipe-sharing app with a NestJS and Prisma API backed by PostgreSQL. The API persists recipes, categories, reviews, and saved recipes; the UI keeps its current bilingual screens and routes.
 
-## Start locally
+## Start the database and API
+
+From a terminal, enter `backend` and create the local environment file:
+
+```sh
+cd backend
+copy .env.example .env
+npm install
+docker compose up -d
+npm run db:migrate -- --name init
+npm run db:seed
+npm run start:dev
+```
+
+The seed imports the bilingual recipes and categories from `data/db.json`, plus the sample reviews. It resets the development tables each time it runs. Keep the API terminal open; it listens on port 3000. Its database uses host port 5433 so it can run alongside the Week 7 lab database on port 5432.
+
+## Start the web app
+
+In a second terminal, from the project root:
 
 ```sh
 npm install
 npm run dev
 ```
 
-Build with `npm run build`; lint with `npm run lint`.
+The Vite app runs on port 5173 and calls the API at `http://localhost:3000`. Build the frontend with `npm run build`; lint it with `npm run lint`. Build the API from `backend` with `npm run build`.
 
-To preview the API error state, open `http://localhost:5173/?demoError=1`; use **Try again** to return to the normal mock data. A brief loading state appears while recipes load, and searching for a title that does not exist shows the empty state.
+## Data model and API
+
+The ERD is in [`docs/erd.md`](docs/erd.md). `backend/prisma/schema.prisma` defines Category, Recipe, User, Review, and Favorite. The API keeps the app's existing recipe, category, review, and saved-recipe routes. API setup and request examples are in [`backend/README.md`](backend/README.md).
+
+The `x-user-id` header and `user-demo` seed account are a local demonstration identity, not authentication. Add real login and authorization before exposing this API to other users.
 
 ## M1 checklist
 
@@ -23,6 +45,15 @@ To preview the API error state, open `http://localhost:5173/?demoError=1`; use *
 - [x] Pinia store and service layer over local JSON seed data
 - [x] Loading, empty, and error state designs in the UI
 - [x] State placement explanation in [`docs/scope-and-model.md`](docs/scope-and-model.md)
+
+## M2 checklist
+
+- [x] Prisma schema and ERD with related Category, Recipe, Review, User, and Favorite entities
+- [x] PostgreSQL migration and seed workflow
+- [x] Recipe, category, review, and favorites API backed by Prisma
+- [x] Frontend service now calls the API instead of its in-memory mock
+- [x] Frontend and backend builds pass; Prisma schema validates
+- [x] Start PostgreSQL, apply the migration, seed it, and confirm the API returns data
 
 ## Scope decisions
 

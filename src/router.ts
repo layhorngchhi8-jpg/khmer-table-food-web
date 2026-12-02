@@ -11,6 +11,7 @@ export const router = createRouter({
     { path: '/recipes/:id', name: 'recipe', component: RecipeView, props: true },
     { path: '/favorites', name: 'favorites', component: FavoritesView },
     { path: '/about', name: 'about', component: AboutView },
+    { path: '/:pathMatch(.*)*', redirect: '/' },
   ],
   scrollBehavior: () => ({ top: 0 }),
 })

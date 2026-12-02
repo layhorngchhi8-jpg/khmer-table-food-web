@@ -1,0 +1,170 @@
+:root {
+  font-size: 16px;
+}
+
+.nav-link,
+.back-link,
+.footer-link {
+  font-size: 0.875rem;
+}
+
+.nav-count,
+.header-note,
+.footer p,
+.footer-note,
+.footer-brand {
+  font-size: 0.75rem;
+}
+
+.eyebrow,
+.section-intro,
+.card-description,
+.detail-description,
+.about-copy p,
+.story-hero-copy > p {
+  font-size: 0.9375rem;
+}
+
+.hero-description,
+.card-meta,
+.filter-chip,
+.search-field input,
+.detail-byline strong,
+.detail-stats small,
+.content-heading > p,
+.ingredient-list li,
+.instruction-list p,
+.value-list p,
+.prototype-note p {
+  font-size: 0.875rem;
+}
+
+.hero-cta,
+.button-primary,
+.button-outline,
+.story-byline strong,
+.story-callout p,
+.review-form textarea,
+.review-card > p,
+.cook-tip p {
+  font-size: 0.875rem;
+}
+
+.hero-footnote,
+.hero-image-caption > span:first-child,
+.card-view,
+.category-chip,
+.search-field kbd,
+.card-meta,
+.detail-crumb,
+.detail-note,
+.stat-label,
+.field-label,
+.character-count,
+.form-error,
+.form-success,
+.review-count,
+.review-card-head > div:nth-child(2) span,
+.story-byline small {
+  font-size: 0.75rem;
+}
+
+.hero-stamp {
+  font-size: 0.625rem;
+}
+
+.hero-side-note {
+  font-size: 0.5625rem;
+}
+
+.card-title {
+  font-size: 1.25rem;
+}
+
+.card-description {
+  line-height: 1.65;
+}
+
+.state-panel p,
+.review-form-card > p,
+.review-card-head strong,
+.value-list h3 {
+  font-size: 0.875rem;
+}
+
+.detail-byline span,
+.review-avatar,
+.review-stars {
+  font-size: 0.8125rem;
+}
+
+.detail-stats strong {
+  font-size: 1.375rem;
+}
+
+.stat-label {
+  letter-spacing: 0.07em;
+}
+
+.content-heading h2,
+.story-section-intro h2 {
+  font-size: 2.125rem;
+}
+
+.ingredient-index,
+.step-number {
+  font-size: 1rem;
+}
+
+.reviews-heading h2 {
+  font-size: 2.5rem;
+}
+
+.review-form-card h3 {
+  font-size: 1.625rem;
+}
+
+.simple-intro {
+  font-size: 0.9375rem;
+}
+
+.story-byline strong {
+  font-size: 0.875rem;
+}
+
+.story-callout h2 {
+  font-size: 2rem;
+}
+
+@media (max-width: 600px) {
+  .nav-link,
+  .back-link,
+  .footer-link,
+  .filter-chip,
+  .search-field input,
+  .card-meta {
+    font-size: 0.8125rem;
+  }
+
+  .hero-description,
+  .detail-description,
+  .about-copy p,
+  .story-hero-copy > p,
+  .ingredient-list li,
+  .instruction-list p {
+    font-size: 0.9375rem;
+  }
+
+  .card-title {
+    font-size: 1.125rem;
+  }
+
+  .content-heading h2,
+  .story-section-intro h2 {
+    font-size: 1.875rem;
+  }
+
+  .reviews-heading h2 {
+    font-size: 2rem;
+  }
+}

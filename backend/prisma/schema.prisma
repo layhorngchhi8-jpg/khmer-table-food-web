@@ -1,0 +1,74 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Category {
+  id      String   @id @db.VarChar(40)
+  labelEn String   @db.VarChar(80)
+  labelKm String   @db.VarChar(80)
+  recipes Recipe[]
+}
+
+model Recipe {
+  id             String     @id @db.VarChar(80)
+  titleEn        String     @db.VarChar(160)
+  titleKm        String     @db.VarChar(160)
+  descriptionEn  String     @db.VarChar(500)
+  descriptionKm  String     @db.VarChar(500)
+  categoryId     String     @db.VarChar(40)
+  image          String     @db.VarChar(500)
+  prepMinutes    Int
+  cookMinutes    Int
+  servings       Int
+  ingredientsEn  String     @db.Text
+  ingredientsKm  String     @db.Text
+  instructionsEn String     @db.Text
+  instructionsKm String     @db.Text
+  author         String     @db.VarChar(120)
+  createdAt      DateTime   @default(now())
+  category       Category   @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  reviews        Review[]
+  favorites      Favorite[]
+
+  @@index([categoryId])
+  @@index([titleEn])
+  @@index([titleKm])
+}
+
+model User {
+  id          String     @id @db.VarChar(80)
+  displayName String     @db.VarChar(100)
+  createdAt   DateTime   @default(now())
+  reviews     Review[]
+  favorites   Favorite[]
+}
+
+model Review {
+  id        String   @id @default(cuid()) @db.VarChar(80)
+  recipeId  String   @db.VarChar(80)
+  userId    String   @db.VarChar(80)
+  rating    Int
+  comment   String   @db.VarChar(300)
+  createdAt DateTime @default(now())
+  recipe    Recipe   @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([recipeId, createdAt])
+  @@index([userId])
+}
+
+model Favorite {
+  userId    String   @db.VarChar(80)
+  recipeId  String   @db.VarChar(80)
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  recipe    Recipe   @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+
+  @@id([userId, recipeId])
+  @@index([recipeId])
+}
