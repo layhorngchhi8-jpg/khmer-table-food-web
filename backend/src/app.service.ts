@@ -1,7 +1,10 @@
-import { ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import type { Category, Recipe, Review } from './generated/prisma/client.js';
 import { PrismaService } from './prisma/prisma.service.js';
 import { CreateReviewDto } from './dto/create-review.dto.js';
+import { CreateRecipeDto } from './dto/create-recipe.dto.js';
+import { UpdateRecipeDto } from './dto/update-recipe.dto.js';
+import type { UserRole } from './auth/auth.types.js';
 
 type Localized = { en: string; km: string };
 type RecipeResponse = {
@@ -9,6 +12,7 @@ type RecipeResponse = {
   title: Localized;
   description: Localized;
   categoryId: string;
+  provinceId: string | null;
   image: string;
   prepMinutes: number;
   cookMinutes: number;
@@ -28,6 +32,7 @@ export class AppService {
       title: { en: recipe.titleEn, km: recipe.titleKm },
       description: { en: recipe.descriptionEn, km: recipe.descriptionKm },
       categoryId: recipe.categoryId,
+      provinceId: recipe.provinceId,
       image: recipe.image,
       prepMinutes: recipe.prepMinutes,
       cookMinutes: recipe.cookMinutes,
@@ -57,11 +62,49 @@ export class AppService {
     }));
   }
 
-  async getRecipes(query: { categoryId?: string; search?: string }) {
+  async getTopRated(limit = 6) {
+    const groups = await this.prisma.review.groupBy({
+      by: ['recipeId'],
+      _avg: { rating: true },
+      _count: { rating: true },
+    });
+    const ranked = groups
+      .map((g) => ({ recipeId: g.recipeId, average: g._avg.rating ?? 0, count: g._count.rating }))
+      .sort((a, b) => b.average - a.average || b.count - a.count)
+      .slice(0, Math.min(Math.max(limit, 1), 20));
+    const recipes = await this.prisma.recipe.findMany({ where: { id: { in: ranked.map((r) => r.recipeId) } } });
+    return ranked.flatMap((r) => {
+      const recipe = recipes.find((item) => item.id === r.recipeId);
+      return recipe ? [{ ...this.toRecipe(recipe), averageRating: Math.round(r.average * 10) / 10, reviewCount: r.count }] : [];
+    });
+  }
+
+  async getProvinces() {
+    const provinces = await this.prisma.province.findMany({
+      orderBy: { nameEn: 'asc' },
+      include: { _count: { select: { recipes: true } } },
+    });
+    return provinces.map((p) => ({
+      id: p.id,
+      name: { en: p.nameEn, km: p.nameKm },
+      lat: p.lat,
+      lng: p.lng,
+      recipeCount: p._count.recipes,
+    }));
+  }
+
+  private async assertProvince(provinceId?: string | null) {
+    if (!provinceId) return;
+    const found = await this.prisma.province.findUnique({ where: { id: provinceId }, select: { id: true } });
+    if (!found) throw new BadRequestException('Unknown provinceId ' + provinceId);
+  }
+
+  async getRecipes(query: { categoryId?: string; provinceId?: string; search?: string }) {
     const search = query.search?.trim();
     const recipes = await this.prisma.recipe.findMany({
       where: {
         ...(query.categoryId && { categoryId: query.categoryId }),
+        ...(query.provinceId && { provinceId: query.provinceId }),
         ...(search && {
           OR: [
             { titleEn: { contains: search, mode: 'insensitive' } },
@@ -80,6 +123,40 @@ export class AppService {
     return this.toRecipe(recipe);
   }
 
+  private async assertCategory(categoryId?: string) {
+    if (!categoryId) return;
+    const found = await this.prisma.category.findUnique({ where: { id: categoryId }, select: { id: true } });
+    if (!found) throw new BadRequestException('Unknown categoryId ' + categoryId);
+  }
+
+  async createRecipe(input: CreateRecipeDto) {
+    await this.assertCategory(input.categoryId);
+    await this.assertProvince(input.provinceId);
+    const base = input.titleEn.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'recipe';
+    let id = base;
+    for (let n = 2; await this.prisma.recipe.findUnique({ where: { id }, select: { id: true } }); n += 1) {
+      id = base + '-' + n;
+    }
+    return this.toRecipe(await this.prisma.recipe.create({ data: { id, ...input } }));
+  }
+
+  async updateRecipe(id: string, input: UpdateRecipeDto) {
+    await this.getRecipe(id);
+    await this.assertCategory(input.categoryId);
+    await this.assertProvince(input.provinceId);
+    return this.toRecipe(await this.prisma.recipe.update({ where: { id }, data: input }));
+  }
+
+  async deleteRecipe(id: string) {
+    await this.getRecipe(id);
+    await this.prisma.recipe.delete({ where: { id } });
+  }
+
+  async updateRecipeImage(id: string, image: string) {
+    const recipe = await this.prisma.recipe.update({ where: { id }, data: { image } });
+    return this.toRecipe(recipe);
+  }
+
   async getReviews(recipeId: string) {
     const exists = await this.prisma.recipe.findUnique({ where: { id: recipeId }, select: { id: true } });
     if (!exists) throw new NotFoundException(`Recipe ${recipeId} not found`);
@@ -91,7 +168,7 @@ export class AppService {
     return reviews.map((review) => this.toReview(review));
   }
 
-  async addReview(recipeId: string, input: CreateReviewDto) {
+  async addReview(recipeId: string, input: CreateReviewDto & { userId: string }) {
     return this.prisma.$transaction(async (tx) => {
       const recipe = await tx.recipe.findUnique({ where: { id: recipeId }, select: { id: true } });
       if (!recipe) throw new NotFoundException(`Recipe ${recipeId} not found`);
@@ -105,10 +182,12 @@ export class AppService {
     });
   }
 
-  async deleteReview(id: string, userId: string) {
+  async deleteReview(id: string, userId: string, role: UserRole) {
     const review = await this.prisma.review.findUnique({ where: { id } });
     if (!review) throw new NotFoundException(`Review ${id} not found`);
-    if (review.userId !== userId) throw new ForbiddenException('You can only delete your own review');
+    if (review.userId !== userId && role !== 'ADMIN') {
+      throw new ForbiddenException('You can only delete your own review');
+    }
     await this.prisma.review.delete({ where: { id } });
     return true;
   }

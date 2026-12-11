@@ -32,6 +32,11 @@ const food = useFoodStore()
       <article><span>01</span><div><h3>{{ food.language === 'en' ? 'A taste of home' : 'រសជាតិផ្ទះយើង' }}</h3><p>{{ food.language === 'en' ? 'We celebrate everyday dishes and family favourites, from morning noodles to the curry that takes all afternoon.' : 'យើងអបអរម្ហូបប្រចាំថ្ងៃ និងម្ហូបគ្រួសារពេញនិយម ពីគុយទាវពេលព្រឹកដល់ការីដែលចម្អិនពេញមួយរសៀល។' }}</p></div></article><article><span>02</span><div><h3>{{ food.language === 'en' ? 'Recipes with a story' : 'រូបមន្តដែលមានរឿងរ៉ាវ' }}</h3><p>{{ food.language === 'en' ? 'Every contribution has a person and a memory behind it. We make room for the small details that make each version special.' : 'រូបមន្តនីមួយៗមានមនុស្ស និងអនុស្សាវរីយ៍នៅពីក្រោយ។ យើងទុកកន្លែងសម្រាប់ព័ត៌មានតូចៗដែលធ្វើឱ្យរូបមន្តពិសេស។' }}</p></div></article><article><span>03</span><div><h3>{{ food.language === 'en' ? 'Made to be shared' : 'ចម្អិនដើម្បីចែករំលែក' }}</h3><p>{{ food.language === 'en' ? 'Cook it your way, leave a note, and bring another voice to the table.' : 'ចម្អិនតាមរបៀបរបស់អ្នក ទុកមតិមួយ ហើយនាំសំឡេងថ្មីមកកាន់តុអាហារ។' }}</p></div></article>
     </div>
   </section>
+  <section class="story-statistics" aria-label="Khmer Table project facts">
+    <div><strong>{{ food.recipes.length }}</strong><span>{{ food.language === 'en' ? 'sample family recipes' : 'រូបមន្តគ្រួសារគំរូ' }}</span></div>
+    <div><strong>{{ food.categories.length }}</strong><span>{{ food.language === 'en' ? 'dish collections' : 'ប្រភេទម្ហូប' }}</span></div>
+    <div><strong>2</strong><span>{{ food.language === 'en' ? 'content languages' : 'ភាសា' }}</span></div>
+  </section>
   <section class="story-callout">
     <div class="eyebrow">
       {{ food.language === 'en' ? 'FROM YOUR KITCHEN TO OURS' : 'ពីផ្ទះបាយអ្នក មកកាន់យើង' }}

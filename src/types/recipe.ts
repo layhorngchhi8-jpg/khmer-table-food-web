@@ -10,6 +10,7 @@ export interface Recipe {
   title: LocalizedText
   description: LocalizedText
   categoryId: string
+  provinceId: string | null
   image: string
   prepMinutes: number
   cookMinutes: number
@@ -31,4 +32,12 @@ export interface Review {
 export interface Category {
   id: string
   label: LocalizedText
+}
+
+export interface Province {
+  id: string
+  name: LocalizedText
+  lat: number
+  lng: number
+  recipeCount: number
 }

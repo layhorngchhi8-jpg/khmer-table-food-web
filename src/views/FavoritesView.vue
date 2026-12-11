@@ -10,12 +10,14 @@ onMounted(() => { if (!food.ready) void food.load() })
 </script>
 
 <template>
-  <section class="simple-page">
-    <div class="eyebrow">
-      <span class="eyebrow-line" />{{ food.language === 'en' ? 'YOUR LITTLE COLLECTION' : 'ម្ហូបដែលអ្នកបានរក្សាទុក' }}
-    </div><h1>{{ food.language === 'en' ? 'For another' : 'សម្រាប់ម្ដងទៀត' }}<br><em>{{ food.language === 'en' ? 'day.' : 'ក្រោយ។' }}</em></h1><p class="simple-intro">
-      {{ food.language === 'en' ? 'The dishes you want to come back to.' : 'ម្ហូបដែលអ្នកចង់ត្រឡប់មករកម្ដងទៀត។' }}
-    </p><div
+  <section class="simple-page favorites-page">
+    <div class="favorites-heading">
+      <div><div class="eyebrow">
+        <span class="eyebrow-line" />{{ food.language === 'en' ? 'YOUR PERSONAL COOKBOOK' : 'សៀវភៅរូបមន្តផ្ទាល់ខ្លួន' }}
+      </div><h1 :class="{ 'khmer-display': food.language === 'km' }">{{ food.language === 'en' ? 'Saved Family Recipes' : 'រូបមន្តគ្រួសារដែលបានរក្សាទុក' }}</h1><p class="simple-intro">
+        {{ food.language === 'en' ? 'The dishes you want to bring back to the table.' : 'ម្ហូបដែលអ្នកចង់នាំមកកាន់តុអាហារម្ដងទៀត។' }}
+      </p></div><div class="saved-summary"><strong>{{ saved.length }}</strong><span>{{ food.language === 'en' ? 'saved recipes' : 'រូបមន្តដែលបានរក្សាទុក' }}</span></div>
+    </div><div
       v-if="food.loading"
       class="state-panel"
     >
@@ -32,7 +34,7 @@ onMounted(() => { if (!food.ready) void food.load() })
       </RouterLink>
     </div><div
       v-else
-      class="recipe-grid"
+      class="recipe-grid saved-recipe-grid"
     >
       <RecipeCard
         v-for="(recipe, index) in saved"

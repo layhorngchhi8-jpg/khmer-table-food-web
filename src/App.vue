@@ -1,11 +1,26 @@
-<script setup lang="ts">
+﻿<script setup lang="ts">
 import { computed, onMounted, watch } from 'vue'
-import { RouterLink, RouterView, useRoute } from 'vue-router'
+import { RouterLink, RouterView, useRoute, useRouter } from 'vue-router'
 import { useFoodStore } from './stores/food'
+import { useAuthStore } from './stores/auth'
 
 const food = useFoodStore()
+const auth = useAuthStore()
 const route = useRoute()
+const router = useRouter()
 const isRecipe = computed(() => route.name === 'recipe')
+function focusRecipeSearch() {
+  if (route.name !== 'home') {
+    void router.push({ name: 'home', hash: '#recipes' }).then(() => window.setTimeout(() => document.querySelector<HTMLInputElement>('#recipe-search')?.focus(), 80))
+    return
+  }
+  document.querySelector<HTMLInputElement>('#recipe-search')?.focus()
+}
+async function signOut() {
+  await auth.logout()
+  food.favoriteIds = []
+  await router.push('/')
+}
 onMounted(() => { void food.load() })
 watch(() => food.language, (language) => { document.documentElement.lang = language === 'km' ? 'km' : 'en' }, { immediate: true })
 </script>
@@ -31,36 +46,40 @@ watch(() => food.language, (language) => { document.documentElement.lang = langu
           {{ food.language === 'en' ? 'Discover' : 'ស្វែងយល់' }}
         </RouterLink>
         <RouterLink
-          to="/#recipes"
-          class="nav-link nav-recipes"
+          to="/today"
+          class="nav-link"
         >
-          {{ food.language === 'en' ? 'Recipes' : 'រូបមន្ត' }}
+          {{ food.language === 'en' ? 'Today' : 'ថ្ងៃនេះ' }}
         </RouterLink>
         <RouterLink
+          to="/map"
+          class="nav-link"
+        >
+          {{ food.language === 'en' ? 'Map' : 'ផែនទី' }}
+        </RouterLink>
+        <RouterLink
+          v-if="auth.isAuthenticated"
           to="/favorites"
           class="nav-link"
         >
-          {{ food.language === 'en' ? 'Saved recipes' : 'ម្ហូបដែលបានរក្សាទុក' }} <span class="nav-count">{{ food.favoriteIds.length }}</span>
+          {{ food.language === 'en' ? 'Saved Recipes' : 'Recipes' }} <span class="nav-count">{{ food.favoriteIds.length }}</span>
         </RouterLink>
         <RouterLink
           to="/about"
           class="nav-link nav-about"
         >
-          {{ food.language === 'en' ? 'Our story' : 'រឿងរ៉ាវរបស់យើង' }}
+          {{ food.language === 'en' ? 'About' : 'អំពីយើង' }}
         </RouterLink>
       </nav>
       <div class="header-end">
-        <span class="header-note">{{ food.language === 'en' ? 'A taste of home' : 'រសជាតិផ្ទះយើង' }}</span><button
+        <button class="header-search" type="button" :aria-label="food.language === 'en' ? 'Search recipes' : 'ស្វែងរករូបមន្ត'" @click="focusRecipeSearch"><span>⌕</span><span>{{ food.language === 'en' ? 'Search' : 'ស្វែងរក' }}</span></button><span class="header-note">{{ food.language === 'en' ? 'A taste of home' : 'រសជាតិផ្ទះយើង' }}</span><RouterLink v-if="!auth.isAuthenticated" class="auth-nav-link" to="/login">{{ food.language === 'en' ? 'Sign in' : 'ចូលគណនី' }}</RouterLink><RouterLink v-if="!auth.isAuthenticated" class="auth-nav-link auth-nav-primary" to="/register">{{ food.language === 'en' ? 'Join' : 'ចុះឈ្មោះ' }}</RouterLink><button
           class="language-toggle"
           type="button"
           @click="food.language = food.language === 'en' ? 'km' : 'en'"
         >
           {{ food.language === 'en' ? 'ខ្មែរ' : 'EN' }}
-        </button><div
-          class="avatar"
-          aria-label="Demo account: Lina"
-        >
-          L
+        </button><div v-if="auth.user" class="profile-chip" :aria-label="`${auth.user.displayName} (${auth.user.role.toLocaleLowerCase()})`">
+          <span class="profile-name">{{ auth.user.displayName }}<small v-if="auth.isAdmin">Admin</small></span><span class="avatar">{{ auth.user.displayName.slice(0, 1).toUpperCase() }}</span><button class="sign-out-button" type="button" @click="signOut">{{ food.language === 'en' ? 'Sign out' : 'ចាកចេញ' }}</button>
         </div>
       </div>
     </header>

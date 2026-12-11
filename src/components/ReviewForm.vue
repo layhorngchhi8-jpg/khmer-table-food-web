@@ -8,13 +8,21 @@ const rating = ref(5)
 const comment = ref('')
 const error = ref('')
 const submitted = ref(false)
+const submitting = ref(false)
 async function submit() {
   const text = comment.value.trim()
   if (text.length < 8) { error.value = food.language === 'en' ? 'Please write at least 8 characters.' : 'សូមសរសេរយ៉ាងហោចណាស់ ៨ តួអក្សរ។'; return }
   if (text.length > 300) { error.value = food.language === 'en' ? 'Keep your review under 300 characters.' : 'សូមកុំឱ្យលើស ៣០០ តួអក្សរ។'; return }
   error.value = ''
-  await food.addReview({ recipeId: props.recipeId, userId: 'user-demo', rating: rating.value, comment: text })
-  comment.value = ''; submitted.value = true
+  submitting.value = true
+  try {
+    await food.addReview({ recipeId: props.recipeId, rating: rating.value, comment: text })
+    comment.value = ''; submitted.value = true
+  } catch (cause) {
+    error.value = cause instanceof Error ? cause.message : (food.language === 'en' ? 'Your review could not be sent.' : 'មិនអាចផ្ញើមតិបានទេ។')
+  } finally {
+    submitting.value = false
+  }
 }
 </script>
 
@@ -76,8 +84,9 @@ async function submit() {
       <span class="character-count">{{ comment.length }}/300</span><button
         class="button-primary"
         type="submit"
+        :disabled="submitting"
       >
-        {{ food.language === 'en' ? 'Post review' : 'បង្ហោះមតិ' }} <span>↗</span>
+        {{ submitting ? (food.language === 'en' ? 'Sending…' : 'កំពុងផ្ញើ…') : (food.language === 'en' ? 'Post review' : 'បង្ហោះមតិ') }} <span>↗</span>
       </button>
     </div>
   </form>

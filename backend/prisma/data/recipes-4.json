@@ -1,0 +1,62 @@
+[
+ {
+  "categoryId": "soups",
+  "cookMinutes": 30,
+  "descriptionEn": "A tangy Khmer sour soup of tender wild banana stem simmered with fish and herbs.",
+  "descriptionKm": "សម្លម្ជូរជូរឆ្ងាញ់ធ្វើពីដើមចេកព្រៃទន់ ស្ងោរជាមួយត្រី និងរុក្ខជាតិក្លិនឈ្ងុយ។",
+  "ingredientsEn": "Wild banana stem, sliced\nFreshwater fish\nLemongrass and galangal paste\nTamarind or sour leaves\nFish sauce\nRoasted rice powder\nSawtooth herb and basil",
+  "ingredientsKm": "ដើមចេកព្រៃ ចិញ្ចាំ\nត្រីទឹកសាប\nគ្រឿងសម្លម្ជូរ (ស្លឹកគ្រៃ ខ្ញី)\nអំបិលល្អក់ ឬស្លឹកម្ចូរ\nទឹកត្រី\nអង្ករលីង កិន\nម្ងូវ និងជីវ៉ា",
+  "instructionsEn": "Pound the lemongrass and galangal into a paste.\nBoil water with the paste and add the fish.\nAdd banana stem and cook until tender.\nSeason with fish sauce and sour agent, thicken with rice powder.\nAdd herbs and serve hot.",
+  "instructionsKm": "បុកស្លឹកគ្រៃ និងខ្ញីឲ្យម៉ត់។\nស្ងោរទឹកជាមួយគ្រឿង រួចដាក់ត្រី។\nដាក់ដើមចេកហើយស្ងោរឲ្យទន់។\nnេ្រចទឹកត្រី ម្ជូរ ហើយដាក់អង្ករលីងកិនឲ្យខាប់។\nដាក់ជីវ៉ា រួចបូជាឱ្យក្តៅ។",
+  "prepMinutes": 25,
+  "provinceId": "pailin",
+  "servings": 4,
+  "titleEn": "Pailin Wild Banana Stem Sour Soup",
+  "titleKm": "សម្លម្ជូរដើមចេកព្រៃ"
+ },
+ {
+  "categoryId": "snacks",
+  "cookMinutes": 15,
+  "descriptionEn": "A fresh Khmer-style fish salad of fried fish with herbs, wrapped in leaves and dipped in sauce.",
+  "descriptionKm": "ម្ហូបត្រីស្រស់ៗ ញ៉ាំជាមួយបន្លែ ស្លឹកឈើ និងទឹកជ្រលក់។",
+  "ingredientsEn": "Fresh fish fillet\nRoasted rice powder\nLime juice\nShallots and garlic\nFresh herbs\nLettuce leaves\nFish sauce and chilli",
+  "ingredientsKm": "សាច់ត្រីស្រស់\nអង្ករលីងកិន\nទឹកក្រូចឆ្មា\nខ្ទឹមក្រហម និងខ្ទឹមស\nបន្លែក្រអូប\nស្លឹកសាឡាត់\nទឹកត្រី និងម្ទេស",
+  "instructionsEn": "Cook and flake the fish.\nMix with lime juice, shallots, garlic and rice powder.\nSeason with fish sauce and chilli.\nServe with lettuce and herbs for wrapping.",
+  "instructionsKm": "ចៀន ឬអាំងត្រី រួចបំបែកជាបំណែក។\nលាយជាមួយទឹកក្រូចឆ្មា ខ្ទឹម និងអង្ករលីងកិន។\nនេ្រចទឹកត្រី និងម្ទេស។\nញ៉ាំជាមួយស្លឹកសាឡាត់ និងបន្លែ។",
+  "prepMinutes": 25,
+  "provinceId": "banteay-meanchey",
+  "servings": 4,
+  "titleEn": "Fish Nem Salad",
+  "titleKm": "ណែមត្រី"
+ },
+ {
+  "categoryId": "soups",
+  "cookMinutes": 30,
+  "descriptionEn": "A hearty Khmer soup of oyster mushrooms with vegetables in a fragrant kroeung broth.",
+  "descriptionKm": "សម្លប្រហើរផ្សិតក្ងោក ស្ងោរជាមួយបន្លែ និងគ្រឿងសម្លក្រអូប។",
+  "ingredientsEn": "Oyster mushrooms\nKroeung paste\nPork or fish\nPrahok\nPumpkin and long beans\nRoasted rice powder\nHoly basil",
+  "ingredientsKm": "ផ្សិតក្ងោក\nគ្រឿងសម្ល\nសាច់ជ្រូក ឬត្រី\nប្រហុក\nល្ពៅ និងសណ្តែកគួរ\nអង្ករលីងកិន\nជីវ៉ាព្រៃ",
+  "instructionsEn": "Fry kroeung paste in a pot until fragrant.\nAdd water and prahok and bring to a boil.\nAdd meat and vegetables and simmer.\nAdd mushrooms and rice powder, cook briefly, and finish with basil.",
+  "instructionsKm": "ឆាគ្រឿងសម្លក្នុងឆ្នាំងឲ្យឈ្ងុយ។\nចាក់ទឹក ដាក់ប្រហុក ដាំឲ្យពុះ។\nដាក់សាច់ និងបន្លែ ដាំឲ្យទន់។\nដាក់ផ្សិត និងអង្ករលីងកិន ដាំបន្តិច ហើយដាក់ជីវ៉ា។",
+  "prepMinutes": 20,
+  "provinceId": "oddar-meanchey",
+  "servings": 4,
+  "titleEn": "Oddar Meanchey Mushroom Prahoer Soup",
+  "titleKm": "សម្លប្រហើរផ្សិតក្ងោក"
+ },
+ {
+  "categoryId": "rice",
+  "cookMinutes": 15,
+  "descriptionEn": "Sun-dried snakehead fish, fried or grilled and eaten with rice and a spicy dip.",
+  "descriptionKm": "ត្រីរ៉ស់ហាលថ្ងៃ ចៀន ឬអាំង ញ៉ាំជាមួយបាយ និងទឹកជ្រលក់ហឹរ។",
+  "ingredientsEn": "Dried snakehead fish\nCooking oil\nGarlic\nChillies\nLime juice\nFish sauce\nSteamed rice",
+  "ingredientsKm": "ត្រីរ៉ស់ងៀត\nប្រេងចម្អិន\nខ្ទឹមស\nម្ទេស\nទឹកក្រូចឆ្មា\nទឹកត្រី\nបាយ",
+  "instructionsEn": "Soak the dried fish briefly and pat dry.\nFry or grill until crisp and golden.\nPound garlic and chillies with lime juice and fish sauce for a dip.\nServe with rice.",
+  "instructionsKm": "ត្រាំត្រីងៀតបន្តិច រួចជូតឲ្យស្ងួត។\nចៀន ឬអាំងឲ្យស្រួយលឿង។\nបុកខ្ទឹមស ម្ទេស ដាក់ទឹកក្រូចឆ្មា និងទឹកត្រី ធ្វើទឹកជ្រលក់។\nញ៉ាំជាមួយបាយ។",
+  "prepMinutes": 15,
+  "provinceId": "kampong-thom",
+  "servings": 4,
+  "titleEn": "Dried Snakehead Fish",
+  "titleKm": "ត្រីរ៉ស់ងៀត"
+ }
+]

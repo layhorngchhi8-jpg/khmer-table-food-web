@@ -7,10 +7,24 @@ datasource db {
   provider = "postgresql"
 }
 
+enum UserRole {
+  MEMBER
+  ADMIN
+}
+
 model Category {
   id      String   @id @db.VarChar(40)
   labelEn String   @db.VarChar(80)
   labelKm String   @db.VarChar(80)
+  recipes Recipe[]
+}
+
+model Province {
+  id      String   @id @db.VarChar(40)
+  nameEn  String   @db.VarChar(80)
+  nameKm  String   @db.VarChar(80)
+  lat     Float
+  lng     Float
   recipes Recipe[]
 }
 
@@ -21,6 +35,7 @@ model Recipe {
   descriptionEn  String     @db.VarChar(500)
   descriptionKm  String     @db.VarChar(500)
   categoryId     String     @db.VarChar(40)
+  provinceId     String?    @db.VarChar(40)
   image          String     @db.VarChar(500)
   prepMinutes    Int
   cookMinutes    Int
@@ -32,17 +47,22 @@ model Recipe {
   author         String     @db.VarChar(120)
   createdAt      DateTime   @default(now())
   category       Category   @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  province       Province?  @relation(fields: [provinceId], references: [id], onDelete: SetNull)
   reviews        Review[]
   favorites      Favorite[]
 
   @@index([categoryId])
+  @@index([provinceId])
   @@index([titleEn])
   @@index([titleKm])
 }
 
 model User {
-  id          String     @id @db.VarChar(80)
+  id          String     @id @default(cuid()) @db.VarChar(80)
   displayName String     @db.VarChar(100)
+  email       String     @unique @db.VarChar(254)
+  passwordHash String    @db.VarChar(255)
+  role        UserRole   @default(MEMBER)
   createdAt   DateTime   @default(now())
   reviews     Review[]
   favorites   Favorite[]

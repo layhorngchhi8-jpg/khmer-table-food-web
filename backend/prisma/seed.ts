@@ -1,6 +1,8 @@
 import 'dotenv/config';
 import { readFileSync } from 'node:fs';
 import { PrismaPg } from '@prisma/adapter-pg';
+import { hash } from 'bcryptjs';
+import { provinces, recipeProvince } from './provinces.js';
 import { PrismaClient } from '../src/generated/prisma/client.js';
 
 type Localized = { en: string; km: string };
@@ -43,11 +45,13 @@ try {
     await tx.review.deleteMany();
     await tx.recipe.deleteMany();
     await tx.category.deleteMany();
+    await tx.province.deleteMany();
     await tx.user.deleteMany();
 
     await tx.category.createMany({
       data: seed.categories.map(({ id, label }) => ({ id, labelEn: label.en, labelKm: label.km })),
     });
+    await tx.province.createMany({ data: provinces });
     await tx.recipe.createMany({
       data: seed.recipes.map((recipe) => ({
         id: recipe.id,
@@ -56,6 +60,7 @@ try {
         descriptionEn: recipe.description.en,
         descriptionKm: recipe.description.km,
         categoryId: recipe.categoryId,
+        provinceId: recipeProvince[recipe.id] ?? null,
         image: recipe.image,
         prepMinutes: recipe.prepMinutes,
         cookMinutes: recipe.cookMinutes,
@@ -69,9 +74,23 @@ try {
     });
 
     const users = new Map(seed.reviews.map((review) => [review.userId, review.userName]));
-    users.set('user-demo', 'Lina (you)');
+    users.set('user-demo', 'Lina');
+    users.set('admin-demo', 'Khmer Table Admin');
+    const memberPasswordHash = await hash('MemberDemo123!', 12);
+    const linaPasswordHash = await hash('LinaDemo123!', 12);
+    const adminPasswordHash = await hash('AdminDemo123!', 12);
     await tx.user.createMany({
-      data: [...users].map(([id, displayName]) => ({ id, displayName })),
+      data: [...users].map(([id, displayName]) => ({
+        id,
+        displayName,
+        email: id === 'user-demo' ? 'lina@khmer-table.local' : id === 'admin-demo' ? 'admin@khmer-table.local' : `${id}@khmer-table.local`,
+        passwordHash: id === 'admin-demo'
+          ? adminPasswordHash
+          : id === 'user-demo'
+            ? linaPasswordHash
+            : memberPasswordHash,
+        role: id === 'admin-demo' ? 'ADMIN' : 'MEMBER',
+      })),
     });
     if (seed.reviews.length > 0) {
       await tx.review.createMany({

@@ -2,6 +2,20 @@
   font-size: 16px;
 }
 
+@font-face {
+  font-family: 'Freehand';
+  src: url('/fonts/Freehand-Regular.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+.khmer-display {
+  font-family: 'Freehand', 'Kantumruy Pro', sans-serif;
+  font-weight: 400;
+  letter-spacing: normal;
+}
+
 .nav-link,
 .back-link,
 .footer-link {

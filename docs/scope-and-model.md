@@ -48,4 +48,4 @@ Pinia holds data shared across routes or components: recipes/categories/reviews,
 
 The M2 API moves the M1 service boundary from an in-memory mock to PostgreSQL through Prisma. Category-to-recipe, recipe-to-review, and user-to-review are one-to-many relationships; User and Recipe are many-to-many through Favorite. The database design is documented in [`erd.md`](erd.md) and implemented in `backend/prisma/schema.prisma`.
 
-The API keeps the M1 recipe, category, review, and favorites routes. The `user-demo` identity is retained only to support the local demo until authentication is added in a later milestone. It is not a security boundary.
+The API keeps the M1 recipe, category, review, and favorites routes. M3 replaces the earlier `user-demo` request identity with registered accounts and a verified JWT. The user's ID is taken from the token for review ownership and favourites; the browser cannot choose another ID in the request body.

@@ -1,0 +1,38 @@
+﻿export const provinces = [
+  { id: 'banteay-meanchey', nameEn: 'Banteay Meanchey', nameKm: 'បន្ទាយមានជ័យ', lat: 13.75, lng: 102.99 },
+  { id: 'battambang', nameEn: 'Battambang', nameKm: 'បាត់ដំបង', lat: 13.1, lng: 103.2 },
+  { id: 'kampong-cham', nameEn: 'Kampong Cham', nameKm: 'កំពង់ចាម', lat: 11.99, lng: 105.46 },
+  { id: 'kampong-chhnang', nameEn: 'Kampong Chhnang', nameKm: 'កំពង់ឆ្នាំង', lat: 12.25, lng: 104.67 },
+  { id: 'kampong-speu', nameEn: 'Kampong Speu', nameKm: 'កំពង់ស្ពឺ', lat: 11.46, lng: 104.52 },
+  { id: 'kampong-thom', nameEn: 'Kampong Thom', nameKm: 'កំពង់ធំ', lat: 12.71, lng: 104.89 },
+  { id: 'kampot', nameEn: 'Kampot', nameKm: 'កំពត', lat: 10.61, lng: 104.18 },
+  { id: 'kandal', nameEn: 'Kandal', nameKm: 'កណ្ដាល', lat: 11.48, lng: 105 },
+  { id: 'kep', nameEn: 'Kep', nameKm: 'កែប', lat: 10.48, lng: 104.32 },
+  { id: 'koh-kong', nameEn: 'Koh Kong', nameKm: 'កោះកុង', lat: 11.62, lng: 103.35 },
+  { id: 'kratie', nameEn: 'Kratie', nameKm: 'ក្រចេះ', lat: 12.49, lng: 106.02 },
+  { id: 'mondulkiri', nameEn: 'Mondulkiri', nameKm: 'មណ្ឌលគិរី', lat: 12.45, lng: 107.19 },
+  { id: 'oddar-meanchey', nameEn: 'Oddar Meanchey', nameKm: 'ឧត្តរមានជ័យ', lat: 14.16, lng: 103.82 },
+  { id: 'pailin', nameEn: 'Pailin', nameKm: 'ប៉ៃលិន', lat: 12.85, lng: 102.61 },
+  { id: 'phnom-penh', nameEn: 'Phnom Penh', nameKm: 'ភ្នំពេញ', lat: 11.56, lng: 104.93 },
+  { id: 'preah-sihanouk', nameEn: 'Preah Sihanouk', nameKm: 'ព្រះសីហនុ', lat: 10.63, lng: 103.5 },
+  { id: 'preah-vihear', nameEn: 'Preah Vihear', nameKm: 'ព្រះវិហារ', lat: 13.8, lng: 104.98 },
+  { id: 'prey-veng', nameEn: 'Prey Veng', nameKm: 'ព្រៃវែង', lat: 11.49, lng: 105.32 },
+  { id: 'pursat', nameEn: 'Pursat', nameKm: 'ពោធិ៍សាត់', lat: 12.54, lng: 103.92 },
+  { id: 'ratanakiri', nameEn: 'Ratanakiri', nameKm: 'រតនគិរី', lat: 13.74, lng: 106.99 },
+  { id: 'siem-reap', nameEn: 'Siem Reap', nameKm: 'សៀមរាប', lat: 13.36, lng: 103.86 },
+  { id: 'stung-treng', nameEn: 'Stung Treng', nameKm: 'ស្ទឹងត្រែង', lat: 13.53, lng: 105.97 },
+  { id: 'svay-rieng', nameEn: 'Svay Rieng', nameKm: 'ស្វាយរៀង', lat: 11.09, lng: 105.8 },
+  { id: 'takeo', nameEn: 'Takeo', nameKm: 'តាកែវ', lat: 10.99, lng: 104.78 },
+  { id: 'tboung-khmum', nameEn: 'Tboung Khmum', nameKm: 'ត្បូងឃ្មុំ', lat: 11.9, lng: 105.65 },
+];
+
+export const recipeProvince: Record<string, string> = {
+  "num-banh-chok": "kampong-cham",
+  "fish-amok": "siem-reap",
+  "beef-lok-lak": "phnom-penh",
+  "nom-krok": "kandal",
+  "kuy-teav": "phnom-penh",
+  "bai-sach-chrouk": "kampot",
+  "samlor-korko": "kampong-speu",
+  "prahok-ktis": "battambang"
+};

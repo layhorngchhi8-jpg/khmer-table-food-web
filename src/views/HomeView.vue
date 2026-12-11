@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { RouterLink } from 'vue-router'
 import RecipeCard from '../components/RecipeCard.vue'
 import { useFoodStore } from '../stores/food'
 
 const food = useFoodStore()
-const featured = computed(() => food.recipes[0])
+const featured = computed(() => food.recipes.find((recipe) => recipe.id === 'fish-amok') ?? food.recipes[0])
 </script>
 
 <template>
@@ -12,9 +13,13 @@ const featured = computed(() => food.recipes[0])
     <div class="hero-copy">
       <div class="eyebrow">
         <span class="eyebrow-line" />{{ food.language === 'en' ? 'THE KHMER KITCHEN, SHARED' : 'ចែករំលែករសជាតិខ្មែរ' }}<span class="eyebrow-spark">✳</span>
-      </div><h1>{{ food.language === 'en' ? 'A little taste of' : 'រសជាតិផ្ទះ' }}<br><em>{{ food.language === 'en' ? 'home.' : 'យើង។' }}</em></h1><p class="hero-description">
+      </div><h1 :class="{ 'khmer-display': food.language === 'km' }">{{ food.language === 'en' ? 'A little taste of' : 'រសជាតិផ្ទះ' }}<br><em>{{ food.language === 'en' ? 'home.' : 'យើង។' }}</em></h1><p class="hero-description">
         {{ food.language === 'en' ? 'The recipes we learned by heart, passed around the table, and made our own.' : 'រូបមន្តដែលយើងចេះចាំ ចែករំលែកជុំវិញតុ និងបន្ថែមរសជាតិផ្ទាល់ខ្លួន។' }}
-      </p><a
+      </p><div class="hero-stats">
+        <div><strong>{{ food.recipes.length }}</strong><span>{{ food.language === 'en' ? 'family recipes' : 'រូបមន្តគ្រួសារ' }}</span></div>
+        <i />
+        <div><strong>{{ food.categories.length }}</strong><span>{{ food.language === 'en' ? 'kitchen collections' : 'ប្រភេទម្ហូប' }}</span></div>
+      </div><a
         class="hero-cta"
         href="#recipes"
       >{{ food.language === 'en' ? 'Find something delicious' : 'រកម្ហូបឆ្ងាញ់' }} <span>↓</span></a><div class="hero-footnote">
@@ -29,13 +34,15 @@ const featured = computed(() => food.recipes[0])
         :src="featured.image"
         :alt="featured.title[food.language]"
       ><div class="hero-image-wash" /><div class="hero-stamp">
-        <span>{{ food.language === 'en' ? 'A FAMILY FAVOURITE' : 'ម្ហូបគ្រួសារពេញនិយម' }}</span><strong>✳</strong><span>CAMBODIAN<br>COMFORT FOOD</span>
+        <span>{{ food.language === 'en' ? 'FAMILY FAVOURITE' : 'ម្ហូបគ្រួសារពេញនិយម' }}</span><strong>✳</strong><span>{{ food.language === 'en' ? 'CAMBODIAN COMFORT FOOD' : 'រសជាតិខ្មែរ' }}</span>
       </div><div class="hero-image-caption">
-        <span>01 / {{ String(food.recipes.length).padStart(2, '0') }}</span><strong>{{ featured.title[food.language] }}</strong><span>✳</span>
+        <span>{{ food.language === 'en' ? 'FROM OUR FAMILY TABLE' : 'ពីតុអាហារគ្រួសារយើង' }}</span><strong>{{ featured.title[food.language] }}</strong><span>{{ featured.description[food.language] }}</span>
+        <RouterLink class="hero-feature-link" :to="`/recipes/${featured.id}`">{{ food.language === 'en' ? 'Read the recipe' : 'មើលរូបមន្ត' }} <span>↗</span></RouterLink>
       </div><div class="hero-side-note">
-        EST. AROUND THE FAMILY TABLE · KH
+        KHMER TABLE · PHNOM PENH
       </div>
     </div>
+    <div v-else class="hero-art hero-art-loading" aria-hidden="true" />
     <div class="hero-index">
       01 <span>—</span> {{ String(food.recipes.length).padStart(2, '0') }}
     </div>
@@ -49,7 +56,7 @@ const featured = computed(() => food.recipes[0])
       <div>
         <div class="eyebrow section-eyebrow">
           <span class="eyebrow-line" />{{ food.language === 'en' ? 'FROM OUR KITCHENS' : 'ពីផ្ទះបាយរបស់យើង' }}
-        </div><h2>{{ food.language === 'en' ? 'Good food, good' : 'ម្ហូបឆ្ងាញ់' }} <em>{{ food.language === 'en' ? 'company.' : 'ចែករំលែក។' }}</em></h2>
+        </div><h2 :class="{ 'khmer-display': food.language === 'km' }">{{ food.language === 'en' ? 'Good food, good' : 'ម្ហូបឆ្ងាញ់' }} <em>{{ food.language === 'en' ? 'company.' : 'ចែករំលែក។' }}</em></h2>
       </div><p class="section-intro">
         {{ food.language === 'en' ? 'Every dish has a story. Here are a few we love to tell.' : 'ម្ហូបនីមួយៗសុទ្ធតែមានរឿងរ៉ាវ។ នេះជាម្ហូបខ្លះៗដែលយើងចូលចិត្ត។' }}
       </p>
@@ -76,6 +83,7 @@ const featured = computed(() => food.recipes[0])
           {{ category.label[food.language] }}
         </button>
       </div><label class="search-field"><span>⌕</span><input
+        id="recipe-search"
         v-model="food.query"
         type="search"
         :placeholder="food.language === 'en' ? 'Find a dish…' : 'ស្វែងរកម្ហូប…'"
