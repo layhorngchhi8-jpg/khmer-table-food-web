@@ -1,4 +1,4 @@
-import { BadRequestException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ForbiddenException, Inject, Injectable, NotFoundException } from '@nestjs/common';
 import type { Category, Recipe, Review } from './generated/prisma/client.js';
 import { PrismaService } from './prisma/prisma.service.js';
 import { CreateReviewDto } from './dto/create-review.dto.js';
@@ -24,7 +24,7 @@ type RecipeResponse = {
 
 @Injectable()
 export class AppService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(@Inject(PrismaService) private readonly prisma: PrismaService) {}
 
   private toRecipe(recipe: Recipe): RecipeResponse {
     return {
