@@ -3,6 +3,7 @@ import {
   Controller,
   Delete,
   Get,
+  Inject,
   Patch,
   Param,
   Post,
@@ -12,6 +13,7 @@ import {
 } from '@nestjs/common';
 import { BadRequestException, HttpCode, Req, UploadedFile, UseInterceptors } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
+import { ApiBearerAuth, ApiBody, ApiConsumes, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { diskStorage } from 'multer';
 import { extname, join } from 'node:path';
 import { mkdirSync } from 'node:fs';
@@ -29,8 +31,9 @@ import { UpdateRecipeDto } from './dto/update-recipe.dto.js';
 import { UpdateRecipeImageDto } from './dto/update-recipe-image.dto.js';
 
 @Controller()
+@ApiTags('Recipes and community')
 export class AppController {
-  constructor(private readonly service: AppService) {}
+  constructor(@Inject(AppService) private readonly service: AppService) {}
 
   @Get('categories')
   getCategories() {
@@ -58,6 +61,8 @@ export class AppController {
   }
 
   @Post('recipes')
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Create a recipe (admin only)' })
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('ADMIN')
   createRecipe(@Body() input: CreateRecipeDto) {
@@ -65,6 +70,8 @@ export class AppController {
   }
 
   @Patch('recipes/:id')
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Edit a recipe (admin only)' })
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('ADMIN')
   updateRecipe(@Param('id') id: string, @Body() input: UpdateRecipeDto) {
@@ -72,6 +79,8 @@ export class AppController {
   }
 
   @Delete('recipes/:id')
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Delete a recipe (admin only)' })
   @HttpCode(204)
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('ADMIN')
@@ -80,6 +89,8 @@ export class AppController {
   }
 
   @Patch('recipes/:id/image')
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Set a recipe image URL (admin only)' })
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('ADMIN')
   updateRecipeImage(@Param('id') id: string, @Body() input: UpdateRecipeImageDto) {
@@ -87,6 +98,10 @@ export class AppController {
   }
 
   @Post('recipes/:id/image/upload')
+  @ApiBearerAuth()
+  @ApiConsumes('multipart/form-data')
+  @ApiBody({ schema: { type: 'object', required: ['file'], properties: { file: { type: 'string', format: 'binary' } } } })
+  @ApiOperation({ summary: 'Upload a recipe image (admin only; JPG, PNG, WebP or GIF, up to 5 MB)' })
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('ADMIN')
   @UseInterceptors(
@@ -126,6 +141,8 @@ export class AppController {
   }
 
   @Post('recipes/:recipeId/reviews')
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Review a recipe as the signed-in user' })
   @UseGuards(JwtAuthGuard, RolesGuard)
   addReview(
     @Param('recipeId') recipeId: string,
@@ -136,18 +153,22 @@ export class AppController {
   }
 
   @Delete('reviews/:id')
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Delete your own review (or any review as admin)' })
   @UseGuards(JwtAuthGuard, RolesGuard)
   deleteReview(@Param('id') id: string, @CurrentUser() user: AuthenticatedUser) {
     return this.service.deleteReview(id, user.sub, user.role);
   }
 
   @Get('users/me/favorites')
+  @ApiBearerAuth()
   @UseGuards(JwtAuthGuard, RolesGuard)
   getFavorites(@CurrentUser() user: AuthenticatedUser) {
     return this.service.getFavorites(user.sub);
   }
 
   @Put('users/me/favorites')
+  @ApiBearerAuth()
   @UseGuards(JwtAuthGuard, RolesGuard)
   putFavorites(
     @CurrentUser() user: AuthenticatedUser,

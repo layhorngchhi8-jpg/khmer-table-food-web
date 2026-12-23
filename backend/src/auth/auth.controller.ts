@@ -4,10 +4,12 @@ import {
   Get,
   HttpCode,
   HttpStatus,
+  Inject,
   Post,
   UseGuards,
 } from '@nestjs/common';
 import { AuthService } from './auth.service.js';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { CurrentUser } from './current-user.decorator.js';
 import type { AuthenticatedUser } from './auth.types.js';
 import { JwtAuthGuard } from './jwt-auth.guard.js';
@@ -15,8 +17,9 @@ import { LoginDto } from './dto/login.dto.js';
 import { RegisterDto } from './dto/register.dto.js';
 
 @Controller('auth')
+@ApiTags('Accounts')
 export class AuthController {
-  constructor(private readonly auth: AuthService) {}
+  constructor(@Inject(AuthService) private readonly auth: AuthService) {}
 
   @Post('register')
   @HttpCode(HttpStatus.CREATED)
@@ -32,6 +35,7 @@ export class AuthController {
 
   @UseGuards(JwtAuthGuard)
   @Get('me')
+  @ApiBearerAuth()
   getCurrentUser(@CurrentUser() user: AuthenticatedUser) {
     return this.auth.getCurrentUser(user.sub);
   }
@@ -39,6 +43,7 @@ export class AuthController {
   @UseGuards(JwtAuthGuard)
   @Post('logout')
   @HttpCode(HttpStatus.OK)
+  @ApiBearerAuth()
   logout() {
     // JWT sessions are stateless; the browser discards its session token on logout.
     return { message: 'Signed out. Discard the access token.' };
