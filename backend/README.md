@@ -20,6 +20,21 @@ The seed imports the starter content from `../data/db.json` and resets the local
 
 The API listens on `http://localhost:3000`; the Vue development server is allowed from `http://localhost:5173`. `JWT_SECRET` must be set in `backend/.env` and must be at least 32 characters. Keep `.env` out of Git.
 
+When the API is running, browse the interactive endpoint guide at `http://localhost:3000/api/docs` or fetch the OpenAPI JSON at `http://localhost:3000/api/docs-json`. Protected routes use the **Authorize** button with `Bearer <access token>`.
+
+## M4 checks
+
+Run these from `backend/`:
+
+```cmd
+npm run test:unit
+npm run test:e2e
+npm run test
+npm run build
+```
+
+The HTTP tests use a small in-memory Prisma substitute and do not require PostgreSQL or Docker. They cover public recipe reads, account registration and login, authenticated saved recipes and reviews, review ownership, and the generated API documentation. The selected stretch feature is admin recipe photo upload (JPG, PNG, WebP, or GIF, up to 5 MB).
+
 If the Nest app starts but an API route returns `500`, check that the PostgreSQL container is running on port `5433`, then apply the migration and seed the development database. The API can start before it has made a successful database query, so a successful startup message alone does not confirm the database is ready.
 
 ## Routes
